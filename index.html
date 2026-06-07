@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MODA UZ — Kiyim-kechak do'koni</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-logo">MODA UZ</span>
+  <div class="nav-links">
+    <a href="#home" onclick="showPage('home')">Bosh sahifa</a>
+    <a href="#" onclick="showPage('shop')">Do'kon</a>
+    <a href="#" onclick="showPage('erp')">ERP Panel</a>
+  </div>
+  <div class="nav-icons">
+    <i class="ti ti-search"></i>
+    <i class="ti ti-heart"></i>
+    <i class="ti ti-shopping-cart"></i>
+    <span class="cart-count" id="cart-count">0</span>
+    <i class="ti ti-user"></i>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home">
+
+  <div class="hero">
+    <div class="hero-text">
+      <span class="hero-badge">YANGI KOLLEKSIYA 2024</span>
+      <h1 class="hero-title">Yoz mavsumi<br>trendsetterlari</h1>
+      <p class="hero-sub">Zamonaviy dizayn, yuqori sifat va qulay narxlar bilan yangi look yarating</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('shop')">Xarid qilish</button>
+        <button class="btn-outline" onclick="showPage('erp')">ERP Paneli</button>
+      </div>
+    </div>
+    <div class="hero-visual"><i class="ti ti-hanger"></i></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Kategoriyalar</span>
+      <a href="#" class="section-link" onclick="showPage('shop')">Barchasi <i class="ti ti-arrow-right"></i></a>
+    </div>
+    <div class="cats">
+      <div class="cat-card" onclick="showPage('shop')">
+        <div class="cat-icon"><i class="ti ti-dress"></i></div>
+        <div class="cat-name">Ayollar</div>
+        <div class="cat-count">248 mahsulot</div>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <div class="cat-icon"><i class="ti ti-shirt"></i></div>
+        <div class="cat-name">Erkaklar</div>
+        <div class="cat-count">185 mahsulot</div>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <div class="cat-icon"><i class="ti ti-baby-carriage"></i></div>
+        <div class="cat-name">Bolalar</div>
+        <div class="cat-count">124 mahsulot</div>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <div class="cat-icon"><i class="ti ti-briefcase"></i></div>
+        <div class="cat-name">Aksessuarlar</div>
+        <div class="cat-count">96 mahsulot</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-title">Trendlar</span>
+    </div>
+    <div class="products" id="home-products"></div>
+  </div>
+
+  <div class="promo">
+    <div class="promo-text">
+      <div class="promo-label">MAXSUS TAKLIF</div>
+      <div class="promo-title">Birinchi xaridingizga<br>15% chegirma</div>
+      <div class="promo-sub">Ro'yxatdan o'ting va maxsus kod oling</div>
+      <div class="promo-code">MODA15</div>
+    </div>
+    <i class="ti ti-discount-2 promo-icon"></i>
+  </div>
+
+  <div class="features">
+    <div class="feat"><i class="ti ti-truck-delivery feat-icon"></i><div><div class="feat-title">Tez yetkazib berish</div><div class="feat-sub">Toshkent bo'yicha 1 kunda</div></div></div>
+    <div class="feat"><i class="ti ti-rotate-clockwise feat-icon"></i><div><div class="feat-title">14 kun qaytarish</div><div class="feat-sub">Mos kelmasa qaytaring</div></div></div>
+    <div class="feat"><i class="ti ti-shield-check feat-icon"></i><div><div class="feat-title">Sifat kafolati</div><div class="feat-sub">Sertifikatlangan mahsulotlar</div></div></div>
+    <div class="feat"><i class="ti ti-headset feat-icon"></i><div><div class="feat-title">24/7 yordam</div><div class="feat-sub">Har qanday savolga javob</div></div></div>
+  </div>
+
+</div>
+
+<!-- ===== SHOP PAGE ===== -->
+<div id="page-shop" style="display:none; padding:32px;">
+  <h2 style="font-size:22px;font-weight:600;margin-bottom:8px;">Do'kon</h2>
+  <p style="color:#666;margin-bottom:24px;font-size:14px;">Barcha mahsulotlar</p>
+  <div class="products" id="shop-products"></div>
+</div>
+
+<!-- ===== ERP PAGE ===== -->
+<div id="page-erp" style="display:none;">
+  <div class="erp-layout">
+
+    <!-- Sidebar -->
+    <div class="erp-sidebar">
+      <div class="erp-logo"><i class="ti ti-chart-dots-3"></i> ERP Panel</div>
+      <nav class="erp-nav">
+        <a class="erp-link active" onclick="showErp('dashboard')"><i class="ti ti-dashboard"></i> Dashboard</a>
+        <a class="erp-link" onclick="showErp('products')"><i class="ti ti-package"></i> Mahsulotlar</a>
+        <a class="erp-link" onclick="showErp('orders')"><i class="ti ti-shopping-bag"></i> Buyurtmalar</a>
+        <a class="erp-link" onclick="showErp('warehouse')"><i class="ti ti-building-warehouse"></i> Ombor</a>
+        <a class="erp-link" onclick="showErp('customers')"><i class="ti ti-users"></i> Mijozlar</a>
+        <a class="erp-link" onclick="showErp('reports')"><i class="ti ti-chart-bar"></i> Hisobotlar</a>
+      </nav>
+      <div class="erp-back" onclick="showPage('home')"><i class="ti ti-arrow-left"></i> Saytga qaytish</div>
+    </div>
+
+    <!-- Main content -->
+    <div class="erp-main">
+
+      <!-- Dashboard -->
+      <div id="erp-dashboard" class="erp-section">
+        <div class="erp-header"><h2>Dashboard</h2><span class="erp-date" id="erp-date"></span></div>
+        <div class="erp-stats">
+          <div class="stat-card"><div class="stat-icon teal"><i class="ti ti-currency-dollar"></i></div><div class="stat-info"><span class="stat-label">Bugungi tushum</span><span class="stat-value" id="stat-revenue">0</span></div></div>
+          <div class="stat-card"><div class="stat-icon pink"><i class="ti ti-shopping-bag"></i></div><div class="stat-info"><span class="stat-label">Buyurtmalar</span><span class="stat-value" id="stat-orders">0</span></div></div>
+          <div class="stat-card"><div class="stat-icon purple"><i class="ti ti-package"></i></div><div class="stat-info"><span class="stat-label">Mahsulotlar</span><span class="stat-value" id="stat-products">0</span></div></div>
+          <div class="stat-card"><div class="stat-icon amber"><i class="ti ti-users"></i></div><div class="stat-info"><span class="stat-label">Mijozlar</span><span class="stat-value" id="stat-customers">0</span></div></div>
+        </div>
+        <div class="erp-grid2">
+          <div class="erp-card">
+            <div class="card-title">Oxirgi buyurtmalar</div>
+            <table class="erp-table" id="recent-orders-table"></table>
+          </div>
+          <div class="erp-card">
+            <div class="card-title">Ombor holati</div>
+            <div id="stock-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div id="erp-products" class="erp-section" style="display:none">
+        <div class="erp-header">
+          <h2>Mahsulotlar</h2>
+          <button class="btn-primary" onclick="openAddProduct()"><i class="ti ti-plus"></i> Mahsulot qo'shish</button>
+        </div>
+        <div class="erp-card">
+          <table class="erp-table" id="products-table"></table>
+        </div>
+        <!-- Add product form -->
+        <div id="add-product-form" style="display:none" class="erp-card" style="margin-top:16px">
+          <div class="card-title">Yangi mahsulot</div>
+          <div class="form-grid">
+            <div class="form-group"><label>Nomi</label><input type="text" id="p-name" placeholder="Mahsulot nomi"></div>
+            <div class="form-group"><label>Kategoriya</label>
+              <select id="p-cat">
+                <option>Ayollar</option><option>Erkaklar</option><option>Bolalar</option><option>Aksessuarlar</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Narxi (so'm)</label><input type="number" id="p-price" placeholder="0"></div>
+            <div class="form-group"><label>Ombor miqdori</label><input type="number" id="p-stock" placeholder="0"></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <button class="btn-primary" onclick="addProduct()">Saqlash</button>
+            <button class="btn-outline" onclick="document.getElementById('add-product-form').style.display='none'">Bekor</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders -->
+      <div id="erp-orders" class="erp-section" style="display:none">
+        <div class="erp-header"><h2>Buyurtmalar</h2></div>
+        <div class="erp-card">
+          <table class="erp-table" id="orders-table"></table>
+        </div>
+      </div>
+
+      <!-- Warehouse -->
+      <div id="erp-warehouse" class="erp-section" style="display:none">
+        <div class="erp-header"><h2>Ombor boshqaruvi</h2></div>
+        <div class="erp-stats" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card"><div class="stat-icon teal"><i class="ti ti-building-warehouse"></i></div><div class="stat-info"><span class="stat-label">Jami mahsulot</span><span class="stat-value" id="w-total">0</span></div></div>
+          <div class="stat-card"><div class="stat-icon amber"><i class="ti ti-alert-triangle"></i></div><div class="stat-info"><span class="stat-label">Kam qolgan</span><span class="stat-value" id="w-low">0</span></div></div>
+          <div class="stat-card"><div class="stat-icon pink"><i class="ti ti-x"></i></div><div class="stat-info"><span class="stat-label">Tugagan</span><span class="stat-value" id="w-out">0</span></div></div>
+        </div>
+        <div class="erp-card">
+          <div class="card-title">Ombor jadvali</div>
+          <table class="erp-table" id="warehouse-table"></table>
+        </div>
+      </div>
+
+      <!-- Customers -->
+      <div id="erp-customers" class="erp-section" style="display:none">
+        <div class="erp-header"><h2>Mijozlar</h2></div>
+        <div class="erp-card">
+          <table class="erp-table" id="customers-table"></table>
+        </div>
+      </div>
+
+      <!-- Reports -->
+      <div id="erp-reports" class="erp-section" style="display:none">
+        <div class="erp-header"><h2>Hisobotlar</h2></div>
+        <div class="erp-stats">
+          <div class="stat-card"><div class="stat-icon teal"><i class="ti ti-trending-up"></i></div><div class="stat-info"><span class="stat-label">Oylik tushum</span><span class="stat-value">12,450,000</span></div></div>
+          <div class="stat-card"><div class="stat-icon pink"><i class="ti ti-shopping-bag"></i></div><div class="stat-info"><span class="stat-label">Oylik buyurtma</span><span class="stat-value">248</span></div></div>
+          <div class="stat-card"><div class="stat-icon purple"><i class="ti ti-star"></i></div><div class="stat-info"><span class="stat-label">O'rtacha ball</span><span class="stat-value">4.7</span></div></div>
+          <div class="stat-card"><div class="stat-icon amber"><i class="ti ti-repeat"></i></div><div class="stat-info"><span class="stat-label">Qaytarishlar</span><span class="stat-value">3%</span></div></div>
+        </div>
+        <div class="erp-grid2">
+          <div class="erp-card">
+            <div class="card-title">Kategoriya bo'yicha sotuv</div>
+            <div id="cat-report"></div>
+          </div>
+          <div class="erp-card">
+            <div class="card-title">Oylik dinamika</div>
+            <div id="monthly-report"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer" id="main-footer">
+  <span class="footer-logo">MODA UZ &copy; 2024</span>
+  <div class="footer-links">
+    <a href="#">Biz haqimizda</a>
+    <a href="#">Yetkazib berish</a>
+    <a href="#">Qaytarish</a>
+    <a href="#">Aloqa</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
