@@ -1,0 +1,33 @@
+{
+  "family": "moda-uz-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/clothing-erp-ecs-role",
+  "containerDefinitions": [
+    {
+      "name": "moda-uz-app",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/moda-uz:latest",
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/moda-uz",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "environment": [
+        { "name": "APP_NAME", "value": "MODA UZ" },
+        { "name": "APP_ENV",  "value": "production" }
+      ]
+    }
+  ]
+}

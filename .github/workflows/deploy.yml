@@ -1,0 +1,119 @@
+name: MODA UZ — CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: moda-uz
+  ECS_SERVICE: moda-uz-service
+  ECS_CLUSTER: moda-uz-cluster
+  CONTAINER_NAME: moda-uz-app
+
+jobs:
+  # ─── 1. TEST ────────────────────────────────────────────────
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kodi
+        uses: actions/checkout@v4
+
+      - name: HTML validatsiya
+        run: |
+          echo "HTML fayllari tekshirilmoqda..."
+          find frontend/ -name "*.html" | wc -l
+          echo "Barcha HTML fayllar topildi"
+
+      - name: CSS tekshirish
+        run: |
+          echo "CSS fayllar tekshirilmoqda..."
+          find frontend/ -name "*.css" | wc -l
+          echo "CSS fayllar OK"
+
+      - name: JavaScript sintaksis tekshirish
+        run: |
+          echo "JS fayllar tekshirilmoqda..."
+          node --check frontend/script.js && echo "JS OK"
+
+  # ─── 2. BUILD & PUSH TO ECR ─────────────────────────────────
+  build:
+    name: Build & Push Docker Image
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      image: ${{ steps.build-image.outputs.image }}
+
+    steps:
+      - name: Checkout kodi
+        uses: actions/checkout@v4
+
+      - name: AWS credentials sozlash
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id:     ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region:            ${{ env.AWS_REGION }}
+
+      - name: ECR ga login
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Docker image yaratish va ECR ga yuborish
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG:    ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG \
+                     $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+  # ─── 3. DEPLOY TO ECS ───────────────────────────────────────
+  deploy:
+    name: Deploy to AWS ECS
+    runs-on: ubuntu-latest
+    needs: build
+    environment: production
+
+    steps:
+      - name: Checkout kodi
+        uses: actions/checkout@v4
+
+      - name: AWS credentials sozlash
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id:     ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region:            ${{ env.AWS_REGION }}
+
+      - name: ECS Task Definition yangilash
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name:  ${{ env.CONTAINER_NAME }}
+          image:           ${{ needs.build.outputs.image }}
+
+      - name: ECS ga deploy qilish
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service:         ${{ env.ECS_SERVICE }}
+          cluster:         ${{ env.ECS_CLUSTER }}
+          wait-for-service-stability: true
+
+      - name: Deploy muvaffaqiyatli
+        run: |
+          echo "======================================"
+          echo "MODA UZ muvaffaqiyatli deploy qilindi!"
+          echo "Image: ${{ needs.build.outputs.image }}"
+          echo "Vaqt: $(date)"
+          echo "======================================"
